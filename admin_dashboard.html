@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Protector's Eye</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="#" class="navbar-brand">Protector's Eye - Admin Panel</a>
+      <ul class="navbar-nav">
+        <li><a href="logout.php">Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1 class="title">Admin Dashboard</h1>
+    
+    <!-- Quick Stats -->
+    <div class="row mb-4">
+      <div class="col-md-3">
+        <div class="card text-center">
+          <div class="card-body">
+            <h5>Criminals</h5>
+            <h3 id="criminalCount">-</h3>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card text-center">
+          <div class="card-body">
+            <h5>Officers</h5>
+            <h3 id="officerCount">-</h3>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card text-center">
+          <div class="card-body">
+            <h5>Crimes</h5>
+            <h3 id="crimeCount">-</h3>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card text-center">
+          <div class="card-body">
+            <h5>Court Cases</h5>
+            <h3 id="caseCount">-</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Management Tabs -->
+    <ul class="nav nav-tabs" id="adminTabs" role="tablist">
+      <li class="nav-item">
+        <a class="nav-link active" id="criminals-tab" data-toggle="tab" href="#criminals" role="tab">Criminals</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" id="officers-tab" data-toggle="tab" href="#officers" role="tab">Officers</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" id="crimes-tab" data-toggle="tab" href="#crimes" role="tab">Crimes</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" id="cases-tab" data-toggle="tab" href="#cases" role="tab">Court Cases</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" id="users-tab" data-toggle="tab" href="#users" role="tab">Users</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" id="import-tab" data-toggle="tab" href="#import" role="tab">CSV Import</a>
+      </li>
+    </ul>
+
+    <div class="tab-content" id="adminTabContent">
+      <!-- Criminals Tab -->
+      <div class="tab-pane fade show active" id="criminals" role="tabpanel">
+        <div class="admin-panel">
+          <h3>Manage Criminals</h3>
+          <button class="btn btn-success mb-3" onclick="showAddCriminalForm()">Add New Criminal</button>
+          <div id="criminalForm" style="display: none;">
+            <form id="addCriminalForm">
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" class="form-control" name="name" required>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label>Age</label>
+                    <input type="number" class="form-control" name="age">
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label>Gender</label>
+                    <select class="form-control" name="gender">
+                      <option value="">Select Gender</option>
+                      <option value="male">Male</option>
+                      <option value="female">Female</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label>Contact Number</label>
+                    <input type="text" class="form-control" name="contact_number">
+                  </div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Address</label>
+                <textarea class="form-control" name="address" rows="3"></textarea>
+              </div>
+              <div class="form-group">
+                <label>Date of Birth</label>
+                <input type="date" class="form-control" name="date_of_birth">
+              </div>
+              <button type="submit" class="btn btn-primary">Add Criminal</button>
+              <button type="button" class="btn btn-secondary" onclick="hideAddCriminalForm()">Cancel</button>
+            </form>
+          </div>
+          <div id="criminalsList"></div>
+        </div>
+      </div>
+
+      <!-- Officers Tab -->
+      <div class="tab-pane fade" id="officers" role="tabpanel">
+        <div class="admin-panel">
+          <h3>Manage Officers</h3>
+          <button class="btn btn-success mb-3" onclick="showAddOfficerForm()">Add New Officer</button>
+          <div id="officerForm" style="display: none;">
+            <form id="addOfficerForm">
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" class="form-control" name="name" required>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label>Badge Number</label>
+                    <input type="text" class="form-control" name="badge_number" required>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label>Department</label>
+                    <select class="form-control" name="department" required>
+                      <option value="">Select Department</option>
+                      <option value="Homicide">Homicide</option>
+                      <option value="Narcotics">Narcotics</option>
+                      <option value="Traffic">Traffic</option>
+                      <option value="Cyber Crime">Cyber Crime</option>
+                      <option value="Fraud">Fraud</option>
+                      <option value="General">General</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label>Rank</label>
+                    <select class="form-control" name="rank" required>
+                      <option value="">Select Rank</option>
+                      <option value="Constable">Constable</option>
+                      <option value="Head Constable">Head Constable</option>
+                      <option value="Assistant Sub Inspector">Assistant Sub Inspector</option>
+                      <option value="Sub Inspector">Sub Inspector</option>
+                      <option value="Inspector">Inspector</option>
+                      <option value="Deputy Superintendent">Deputy Superintendent</option>
+                      <option value="Superintendent">Superintendent</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label>Contact Number</label>
+                    <input type="text" class="form-control" name="contact_number">
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" class="form-control" name="email">
+                  </div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Station</label>
+                <input type="text" class="form-control" name="station">
+              </div>
+              <button type="submit" class="btn btn-primary">Add Officer</button>
+              <button type="button" class="btn btn-secondary" onclick="hideAddOfficerForm()">Cancel</button>
+            </form>
+          </div>
+          <div id="officersList"></div>
+        </div>
+      </div>
+
+      <!-- Crimes Tab -->
+      <div class="tab-pane fade" id="crimes" role="tabpanel">
+        <div class="admin-panel">
+          <h3>Manage Crimes</h3>
+          <button class="btn btn-success mb-3" onclick="showAddCrimeForm()">Add New Crime Type</button>
+          <div id="crimeForm" style="display: none;">
+            <form id="addCrimeForm">
+              <div class="form-group">
+                <label>Crime Type</label>
+                <input type="text" class="form-control" name="crime_type" required>
+              </div>
+              <div class="form-group">
+                <label>Description</label>
+                <textarea class="form-control" name="description" rows="3"></textarea>
+              </div>
+              <div class="form-group">
+                <label>Severity</label>
+                <select class="form-control" name="severity">
+                  <option value="low">Low</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="high">High</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary">Add Crime Type</button>
+              <button type="button" class="btn btn-secondary" onclick="hideAddCrimeForm()">Cancel</button>
+            </form>
+          </div>
+          <div id="crimesList"></div>
+        </div>
+      </div>
+
+      <!-- Court Cases Tab -->
+      <div class="tab-pane fade" id="cases" role="tabpanel">
+        <div class="admin-panel">
+          <h3>Manage Court Cases</h3>
+          <button class="btn btn-success mb-3" onclick="showAddCaseForm()">Add New Court Case</button>
+          <div id="caseForm" style="display: none;">
+            <form id="addCaseForm">
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label>Case Number</label>
+                    <input type="text" class="form-control" name="case_number" required>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label>Status</label>
+                    <select class="form-control" name="status">
+                      <option value="pending">Pending</option>
+                      <option value="disposed">Disposed</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label>Court Name</label>
+                    <input type="text" class="form-control" name="court_name">
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label>Judge Name</label>
+                    <input type="text" class="form-control" name="judge_name">
+                  </div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Hearing Date</label>
+                <input type="date" class="form-control" name="hearing_date">
+              </div>
+              <div class="form-group">
+                <label>Verdict</label>
+                <input type="text" class="form-control" name="verdict">
+              </div>
+              <button type="submit" class="btn btn-primary">Add Court Case</button>
+              <button type="button" class="btn btn-secondary" onclick="hideAddCaseForm()">Cancel</button>
+            </form>
+          </div>
+          <div id="casesList"></div>
+        </div>
+      </div>
+
+      <!-- Users Tab -->
+      <div class="tab-pane fade" id="users" role="tabpanel">
+        <div class="admin-panel">
+          <h3>Manage Users</h3>
+          <button class="btn btn-success mb-3" onclick="showAddUserForm()">Add New User</button>
+          <div id="userForm" style="display: none;">
+            <form id="addUserForm">
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" class="form-control" name="username" required>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" class="form-control" name="email" required>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" class="form-control" name="password" required>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label>Role</label>
+                    <select class="form-control" name="role" required>
+                      <option value="user">User</option>
+                      <option value="officer">Officer</option>
+                      <option value="admin">Admin</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary">Add User</button>
+              <button type="button" class="btn btn-secondary" onclick="hideAddUserForm()">Cancel</button>
+            </form>
+          </div>
+          <div id="usersList"></div>
+        </div>
+      </div>
+
+      <!-- CSV Import Tab -->
+      <div class="tab-pane fade" id="import" role="tabpanel">
+        <div class="admin-panel">
+          <h3>CSV Import</h3>
+          <div class="file-upload">
+            <h4>Upload CSV File</h4>
+            <form id="csvUploadForm" enctype="multipart/form-data">
+              <div class="form-group">
+                <label>Select Data Type</label>
+                <select class="form-control" name="data_type" required>
+                  <option value="">Select Data Type</option>
+                  <option value="criminals">Criminals</option>
+                  <option value="officers">Officers</option>
+                  <option value="crimes">Crimes</option>
+                  <option value="court_cases">Court Cases</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <input type="file" class="form-control" name="csv_file" accept=".csv" required>
+              </div>
+              <button type="submit" class="btn btn-primary">Upload CSV</button>
+            </form>
+          </div>
+          <div id="csvResult"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

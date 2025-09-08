@@ -1,0 +1,9 @@
+crime_type,description,severity
+Theft,Petty theft and burglary,medium
+Murder,First-degree murder,high
+Rape,Sexual assault,high
+Domestic Violence,Physical abuse in domestic setting,medium
+Fraud,Financial fraud and embezzlement,medium
+Dowry,Dowry-related harassment,medium
+Cyber Crime,Online fraud and hacking,high
+Drug Trafficking,Illegal drug distribution,high

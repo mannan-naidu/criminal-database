@@ -1,0 +1,6 @@
+case_number,criminal_name,crime_type,status,court_name,judge_name,hearing_date,verdict
+CASE001,John Doe,Theft,disposed,District Court,Judge Smith,2023-06-15,Guilty
+CASE002,Jane Smith,Murder,pending,High Court,Judge Johnson,2024-01-20,
+CASE003,Mike Johnson,Rape,disposed,District Court,Judge Wilson,2023-08-10,Guilty
+CASE004,Sarah Wilson,Domestic Violence,pending,District Court,Judge Brown,2024-02-15,
+CASE005,David Brown,Fraud,disposed,District Court,Judge Davis,2023-09-05,Guilty

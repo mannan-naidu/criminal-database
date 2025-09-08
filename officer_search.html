@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Officer Search</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <style>
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('/logo.png');
+      background-size: cover;
+      filter: blur(10px);
+      z-index: -1;
+    }
+    
+    .container {
+      background-color: rgba(255, 255, 255, 0.9);
+      border-radius: 10px;
+      padding: 30px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      margin-top: 50px;
+    }
+
+    h1 {
+      color: #007bff;
+      text-align: center;
+      margin-bottom: 30px;
+      text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.1);
+    }
+
+    form {
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    .form-group label {
+      font-weight: bold;
+      color: #343a40;
+    }
+
+    .form-control {
+      border: 2px solid #007bff;
+      border-radius: 5px;
+    }
+
+    .btn-primary {
+      background-color: #007bff;
+      border: none;
+      border-radius: 5px;
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      background-color: #0056b3;
+    }
+
+    .back-link {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .back-link a {
+      color: #007bff;
+      text-decoration: none;
+    }
+
+    .back-link a:hover {
+      text-decoration: underline;
+    }
+
+    .search-results {
+      margin-top: 30px;
+    }
+
+    .officer-card {
+      background-color: #f8f9fa;
+      border: 1px solid #dee2e6;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 15px;
+    }
+
+    .officer-name {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #007bff;
+    }
+
+    .officer-details {
+      margin-top: 10px;
+    }
+
+    .officer-details p {
+      margin-bottom: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 class="mt-5">Officer Search</h1>
+    <form id="officerSearchForm">
+      <div class="form-group">
+        <label for="officerName">Officer Name</label>
+        <input type="text" class="form-control" id="officerName" name="officerName" placeholder="Enter Officer Name">
+      </div>
+      
+      <div class="form-group">
+        <label for="badgeNumber">Badge Number</label>
+        <input type="text" class="form-control" id="badgeNumber" name="badgeNumber" placeholder="Enter Badge Number">
+      </div>
+      
+      <div class="form-group">
+        <label for="department">Department</label>
+        <select class="form-control" id="department" name="department">
+          <option value="">Select Department</option>
+          <option value="Homicide">Homicide</option>
+          <option value="Narcotics">Narcotics</option>
+          <option value="Traffic">Traffic</option>
+          <option value="Cyber Crime">Cyber Crime</option>
+          <option value="Fraud">Fraud</option>
+          <option value="General">General</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label for="rank">Rank</label>
+        <select class="form-control" id="rank" name="rank">
+          <option value="">Select Rank</option>
+          <option value="Constable">Constable</option>
+          <option value="Head Constable">Head Constable</option>
+          <option value="Assistant Sub Inspector">Assistant Sub Inspector</option>
+          <option value="Sub Inspector">Sub Inspector</option>
+          <option value="Inspector">Inspector</option>
+          <option value="Deputy Superintendent">Deputy Superintendent</option>
+          <option value="Superintendent">Superintendent</option>
+        </select>
+      </div>
+      
+      <button type="button" id="searchButton" class="btn btn-primary">Search</button>
+    </form>
+    
+    <div id="searchResults" class="search-results"></div>
+    
+    <div class="back-link">
+      <a href="dashboard.php">← Back to Dashboard</a>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+  
+  <script>
+    document.getElementById("searchButton").addEventListener("click", function() {
+      searchOfficers();
+    });
+
+    function searchOfficers() {
+      const formData = new FormData(document.getElementById('officerSearchForm'));
+      const searchResults = document.getElementById('searchResults');
+      
+      fetch('search_officers.php', {
+        method: 'POST',
+        body: formData
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.success) {
+          displayOfficers(data.officers);
+        } else {
+          searchResults.innerHTML = '<div class="alert alert-danger">' + data.message + '</div>';
+        }
+      })
+      .catch(error => {
+        searchResults.innerHTML = '<div class="alert alert-danger">Search failed. Please try again.</div>';
+      });
+    }
+
+    function displayOfficers(officers) {
+      const searchResults = document.getElementById('searchResults');
+      
+      if (officers.length === 0) {
+        searchResults.innerHTML = '<div class="alert alert-info">No officers found matching your criteria.</div>';
+        return;
+      }
+      
+      let html = '<h3>Search Results</h3>';
+      officers.forEach(officer => {
+        html += `
+          <div class="officer-card">
+            <div class="officer-name">${officer.name}</div>
+            <div class="officer-details">
+              <p><strong>Badge Number:</strong> ${officer.badge_number}</p>
+              <p><strong>Department:</strong> ${officer.department}</p>
+              <p><strong>Rank:</strong> ${officer.rank}</p>
+              <p><strong>Contact:</strong> ${officer.contact_number}</p>
+              <p><strong>Email:</strong> ${officer.email}</p>
+              <p><strong>Station:</strong> ${officer.station}</p>
+            </div>
+          </div>
+        `;
+      });
+      
+      searchResults.innerHTML = html;
+    }
+  </script>
+</body>
+</html>
